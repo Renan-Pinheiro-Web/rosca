@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blueprint: #0b2545;
+  --color-blueprint-700: #163a63;
+  --color-blueprint-600: #1d4e89;
+  --color-steel: #5a6b7b;
+  --color-steel-200: #c3ccd4;
+  --color-mist: #eef1f4;
+  --color-panel: #ffffff;
+  --color-line: #d3d9df;
+  --color-line-strong: #9aa6b1;
+  --color-signal: #d4661a;
+  --color-signal-soft: #fbede2;
+  --color-go: #1f7a52;
+  --color-go-soft: #e3f0ea;
+  --color-stop: #a32828;
+  --color-stop-soft: #f6e6e6;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-panel: 3px;
+
+  --text-tag: 0.6875rem;
+  --text-tag--line-height: 1;
+  --text-tag--letter-spacing: 0.12em;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  body {
+    background-color: var(--color-mist);
+    color: var(--color-blueprint);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blueprint-600);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-soft);
+  }
+}
+
+@layer components {
+  .tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-tag);
+    letter-spacing: var(--text-tag--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-blueprint) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-blueprint) 6%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
