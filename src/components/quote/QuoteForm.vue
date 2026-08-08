@@ -7,6 +7,7 @@ import FormField from "@/components/ui/FormField.vue";
 import TextInput from "@/components/ui/TextInput.vue";
 import SelectInput from "@/components/ui/SelectInput.vue";
 import { quoteSchema, DEADLINE_LABELS } from "@/lib/quote-schema";
+import { maskCnpj, maskPhone } from "@/lib/mask";
 import { useQuoteStore } from "@/stores/quote";
 
 const router = useRouter();
@@ -24,6 +25,14 @@ const [email, emailAttrs] = defineField("email");
 const [phone, phoneAttrs] = defineField("phone");
 const [deadline, deadlineAttrs] = defineField("deadline");
 const [notes, notesAttrs] = defineField("notes");
+
+const onCnpjInput = (value: string) => {
+  cnpj.value = maskCnpj(value);
+};
+
+const onPhoneInput = (value: string) => {
+  phone.value = maskPhone(value);
+};
 
 const onSubmit = handleSubmit(async () => {
   await new Promise((resolve) => setTimeout(resolve, 400));
@@ -51,10 +60,11 @@ const onSubmit = handleSubmit(async () => {
         <template #cnpj>
           <TextInput
             id="cnpj"
-            v-model="cnpj"
+            :model-value="cnpj"
             v-bind="cnpjAttrs"
             placeholder="00.000.000/0000-00"
             :invalid="Boolean(errors.cnpj)"
+            @update:model-value="onCnpjInput"
           />
         </template>
       </FormField>
@@ -86,10 +96,11 @@ const onSubmit = handleSubmit(async () => {
         <template #phone>
           <TextInput
             id="phone"
-            v-model="phone"
+            :model-value="phone"
             v-bind="phoneAttrs"
             placeholder="(85) 3000-0000"
             :invalid="Boolean(errors.phone)"
+            @update:model-value="onPhoneInput"
           />
         </template>
       </FormField>
